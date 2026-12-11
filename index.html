@@ -58,7 +58,7 @@ body {
 .contact {
   font-size: 16px;
   font-weight: bold;
-  line-height: 1.1;
+  line-height: 1.2;
   white-space: nowrap;
 }
 
@@ -77,7 +77,7 @@ table {
 .main-table {
   border: 5px solid black;
   margin-bottom: 12px;
-  font-size: 16px;
+  font-size: 18px;
   text-align: center;
 }
 
@@ -183,8 +183,8 @@ input[type=checkbox] {
 
 /* 설명 */
 .description {
-  font-size: 16px;
-  line-height: 1.8;
+  font-size: 18px;
+  line-height: 1.6;
   text-align: justify;
   padding: 0 14px;
 }
@@ -196,7 +196,7 @@ input[type=checkbox] {
 }
 
 .privacy-title {
-  font-size: 14px;
+  font-size: 18px;
   margin: 5px 15px 10px;
 }
 
@@ -822,13 +822,13 @@ input[type=checkbox] {
   <div class="privacy">
 
     <div class="description">
- <span style="font-size: calc(1em - 2pt);">
+ <span style="font-size: calc(1em - 1pt);">
       「개인정보 보호법」 제15조에 따라 개인정보를 수집·이용하고자 하는 경우에는 본인의 동의를 얻어야 합니다. 이와 관련하여 본인은 아래 동의서 내용을 이해하였으며, 부가통행료 안내 확인서와 관련하여 본인의 개인정보를 수집·이용하는 것에 동의합니다.
 </span>
     </div>
 
     <div class="privacy-title">
- <span style="font-size: calc(1em - 2pt);">    
+ <span style="font-size: calc(1em - 1pt);">    
  개인정보 수집·이용에 대한 동의(필수)
 </span>
     </div>
@@ -889,11 +889,26 @@ input[type=checkbox] {
 
     <div class="signature-area">
 
-      <div class="date-row">
-        <input type="number" placeholder="" aria-label="년"> 년
-        <input type="number" placeholder="" aria-label="월"> 월
-        <input type="number" placeholder="" aria-label="일"> 일
-      </div>
+<div class="date-row">
+  <input type="text" id="year" inputmode="numeric" maxlength="4" placeholder="" aria-label="년"> 년
+  <input type="text" id="month" inputmode="numeric" maxlength="2" placeholder="" aria-label="월"> 월
+  <input type="text" id="day" inputmode="numeric" maxlength="2" placeholder="" aria-label="일"> 일
+</div>
+
+<script>
+  window.addEventListener('DOMContentLoaded', () => {
+    const today = new Date();
+
+    const year = today.getFullYear();
+    // 한 자릿수일 경우 앞에 '0'을 채워 두 자릿수로 만듦 (예: 5 -> '05')
+    const month = String(today.getMonth() + 1).padStart(2, '0');
+    const day = String(today.getDate()).padStart(2, '0');
+
+    document.getElementById('year').value = year;
+    document.getElementById('month').value = month;
+    document.getElementById('day').value = day;
+  });
+</script>
 
       <div class="sign-row">
         <span>위 신청인</span>
@@ -917,9 +932,6 @@ input[type=checkbox] {
 </div></div>
 
 <div class="action-buttons">
-  <button class="print-button" onclick="window.print()">
-    인쇄 / PDF 저장
-  </button>
   <button type="button" id="saveJpgButton" onclick="saveAsJpg()">
     JPG 이미지 저장
   </button>
