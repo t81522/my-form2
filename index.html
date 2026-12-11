@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>광안대교 운행사실 확인서</title>
+
+<style>
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  background: #eee;
+  font-family: "Malgun Gothic", "맑은 고딕", sans-serif;
+  color: #111;
+  overflow-x: hidden;
+}
+
+.paper {
+  width: 100%;
+  max-width: 870px;
+  min-height: 1160px;
+  margin: 20px auto;
+  padding: 40px 30px;
+  background: white;
+  border: 1px solid #bbb;
+  box-shadow: 0 2px 8px rgba(0,0,0,.08);
+}
+
+/* 상단 */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0 30px 10px;
+}
+
+.header h1 {
+  font-size: 30px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 7px;
+  margin: 0 auto;
+}
+
+.contact {
+  font-size: 16px;
+  font-weight: bold;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.section-title {
+  font-size: 18px;
+  margin: 20px 15px 12px;
+}
+
+/* 표 */
+table {
+  border-collapse: collapse;
+  width: 100%;
+  table-layout: fixed;
+}
+
+.main-table {
+  border: 5px solid black;
+  margin-bottom: 12px;
+  font-size: 16px;
+  text-align: center;
+}
+
+.main-table td {
+  border: 1px solid #222;
+  height: 24px;
+  padding: 2px;
+}
+
+.gray {
+  background: #f1f1f1;
+}
+
+.field {
+  width: 100%;
+  min-width: 0;
+  height: 32px;
+  border: 0;
+  background: transparent;
+  outline: none;
+  font: inherit;
+  text-align: center;
+}
+
+.dot-field {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 8px;
+  min-width: 0;
+}
+
+.dot {
+  display: inline-block;
+  flex: 0 0 19px;
+  width: 19px;
+  height: 19px;
+  background: #000;
+  border-radius: 50%;
+}
+
+.dot-input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  height: 32px;
+  border: 0;
+  outline: none;
+  font-size: 16px;
+  background: transparent;
+}
+
+/* 안내문 */
+.notice {
+  border: 5px solid black;
+  padding: 8px 10px;
+  font-size: 16px;
+  line-height: 1.5;
+  margin-bottom: 2px;
+}
+
+.notice-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.circle {
+  font-size: 14px;
+  line-height: 1.2;
+}
+
+.notice-check {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 5px;
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+
+input[type=checkbox] {
+  width: 23px;
+  height: 23px;
+  vertical-align: middle;
+  accent-color: black;
+  cursor: pointer;
+}
+
+.agree-top {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 6px;
+  margin: 5px 10px 30px;
+  font-size: 16px;
+}
+
+.agree-box {
+  border: 5px solid black;
+  padding: 5px 18px;
+}
+
+/* 설명 */
+.description {
+  font-size: 16px;
+  line-height: 1.8;
+  text-align: justify;
+  padding: 0 14px;
+}
+
+/* 개인정보 */
+.privacy {
+  border: 1px solid #333;
+  padding: 5px 13px 10px;
+}
+
+.privacy-title {
+  font-size: 14px;
+  margin: 5px 15px 10px;
+}
+
+.privacy-table {
+  font-size: 14px;
+  text-align: center;
+  margin: 8px 0;
+}
+
+.privacy-table td,
+.privacy-table th {
+  border: 1px solid #222;
+  padding: 5px 3px;
+  height: auto;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+
+.privacy-table th {
+  background: #f1f1f1;
+  font-weight: normal;
+}
+
+.privacy-table input[type=checkbox] {
+  width: 20px;
+  height: 20px;
+}
+
+/* 수신처 */
+.recipient {
+  font-size: 20px;
+  margin: 10px 15px;
+  line-height: 1.4;
+}
+
+/* 서명 */
+.signature-area {
+  width: 50%;
+  min-width: 0;
+  margin-left: auto;
+  border: 4px solid black;
+  padding: 7px 9px 4px;
+}
+
+.date-row {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  font-size: 14px;
+  align-items: center;
+}
+
+.date-row input {
+  width: 50px;
+  min-width: 0;
+  height: 30px;
+  border: 0;
+  border-bottom: 1px solid black;
+  text-align: center;
+  font-size: 14px;
+}
+
+.sign-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  font-size: 14px;
+  margin-top: 5px;
+}
+
+.applicant {
+  width: 100px;
+  min-width: 0;
+  border: 0;
+  border-bottom: 1px solid black;
+  font-size: 13px;
+  text-align: center;
+  outline: none;
+}
+
+.signature-canvas {
+  display: block;
+  width: 100%;
+  height: 65px;
+  border: 1px solid #aaa;
+  background: #fff;
+  touch-action: none;
+  margin-top: 5px;
+}
+
+.signature-tools {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 5px;
+}
+
+.print-button {
+  display: block;
+  margin: 20px auto;
+  background: #111;
+  color: white;
+  padding: 13px 35px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* =================================
+   모바일 전용
+================================= */
+
+@media screen and (max-width: 768px) {
+
+  html, body {
+    width: 100%;
+    overflow-x: hidden;
+  }
+
+  body {
+    background: #eee;
+  }
+
+  .paper {
+    width: 100%;
+    max-width: 100%;
+    min-height: 0;
+    height: auto;
+    margin: 0;
+    padding: 18px 9px;
+    border: none;
+    box-shadow: none;
+    overflow: visible;
+  }
+
+  /* 제목 */
+  .header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 20px;
+  }
+
+  .header h1 {
+    font-size: 21px;
+    text-align: center;
+  }
+
+  .contact {
+    width: 100%;
+    font-size: 12px;
+    line-height: 1.5;
+    text-align: right;
+  }
+
+  .section-title {
+    font-size: 16px;
+    margin: 18px 3px 10px;
+  }
+
+  /* 메인 표 */
+  .main-table {
+    width: 100%;
+    table-layout: fixed;
+    border-width: 2px;
+    font-size: 12px;
+  }
+
+  .main-table td {
+    height: auto;
+    padding: 5px 2px;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+  }
+
+  /* 모든 주요 입력창 확대 */
+  .field,
+  .dot-input,
+  .applicant,
+  .date-row input {
+    font-size: 16px !important;
+    min-height: 42px;
+    height: 42px;
+    padding: 5px;
+    min-width: 0;
+  }
+
+  .field,
+  .dot-input {
+    width: 100%;
+  }
+
+  .dot-field {
+    width: 100%;
+    min-width: 0;
+    gap: 4px;
+    padding: 0 2px;
+  }
+
+  .dot {
+    flex-basis: 10px;
+    width: 10px;
+    height: 10px;
+  }
+
+  /* 안내문 */
+  .notice {
+    border-width: 2px;
+    padding: 9px;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .notice-line {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .notice-check {
+    margin-left: auto;
+    font-size: 12px;
+  }
+
+  .description {
+    font-size: 13px;
+    line-height: 1.8;
+    padding: 0 4px;
+  }
+
+  /* 체크박스 */
+  input[type=checkbox] {
+    width: 22px;
+    height: 22px;
+    min-height: 22px;
+    flex-shrink: 0;
+  }
+
+  .agree-top {
+    margin: 12px 5px 20px;
+    font-size: 13px;
+  }
+
+  .agree-box {
+    border-width: 2px;
+    padding: 6px 10px;
+  }
+
+  /* 개인정보 표 */
+  .privacy {
+    padding: 6px;
+  }
+
+  .privacy-title {
+    font-size: 12px;
+    margin: 8px 3px;
+  }
+
+  .privacy-table {
+    width: 100%;
+    table-layout: fixed;
+    font-size: 10px;
+  }
+
+  .privacy-table th,
+  .privacy-table td {
+    padding: 5px 2px;
+    font-size: 10px;
+    line-height: 1.6;
+    word-break: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .privacy-table input[type=checkbox] {
+    width: 18px;
+    height: 18px;
+  }
+
+  .recipient {
+    font-size: 15px;
+    margin: 12px 4px;
+    line-height: 1.6;
+  }
+
+  /* 서명 */
+  .signature-area {
+    width: 100%;
+    min-width: 0;
+    border-width: 2px;
+    padding: 9px;
+  }
+
+  .date-row {
+    gap: 4px;
+    font-size: 13px;
+  }
+
+  .date-row input {
+    width: 42px;
+  }
+
+  .sign-row {
+    font-size: 12px;
+    flex-wrap: wrap;
+  }
+
+  .applicant {
+    width: 85px;
+  }
+
+  .signature-canvas {
+    width: 100%;
+    height: 100px;
+    touch-action: none;
+  }
+
+  .signature-tools {
+    margin-top: 8px;
+  }
+
+  .signature-tools button {
+    min-height: 40px;
+    font-size: 14px;
+  }
+
+  /* 인쇄 버튼 */
+  .print-button {
+    width: calc(100% - 20px);
+    margin: 12px auto;
+    font-size: 16px;
+    min-height: 48px;
+  }
+}
+
+/* 작은 스마트폰 */
+@media screen and (max-width: 380px) {
+
+  .paper {
+    padding: 14px 6px;
+  }
+
+  .header h1 {
+    font-size: 19px;
+  }
+
+  .main-table td {
+    font-size: 10px;
+  }
+
+  .privacy-table th,
+  .privacy-table td {
+    font-size: 9px;
+    padding: 4px 1px;
+  }
+
+}
+
+/* =================================
+   A4 인쇄 전용
+================================= */
+
+@media print {
+
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  html, body {
+    width: 210mm;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    background: white;
+    overflow: visible;
+  }
+
+  .paper {
+    width: 210mm;
+    max-width: none;
+    min-height: 297mm;
+    height: auto;
+    margin: 0;
+    padding: 40px 30px;
+    border: none;
+    box-shadow: none;
+    overflow: visible;
+  }
+
+  .print-button,
+  .signature-tools {
+    display: none !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
+.action-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 20px auto;
+  padding: 0 10px;
+}
+.action-buttons button {
+  background: #111;
+  color: #fff;
+  border: 0;
+  border-radius: 4px;
+  padding: 13px 24px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.action-buttons button:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+@media screen and (max-width: 768px) {
+  .action-buttons {
+    flex-direction: column;
+    gap: 8px;
+    margin: 12px auto;
+  }
+  .action-buttons button {
+    width: 100%;
+    min-height: 48px;
+    font-size: 16px;
+  }
+}
+@media print {
+  .action-buttons { display: none !important; }
+}
+
+
+/* 모바일: A4 원본 비율과 배치를 유지한 채 화면에 맞춰 축소 */
+.page-frame {
+  width: 870px;
+  height: 1160px;
+  margin: 20px auto 0;
+  position: relative;
+}
+@media screen and (max-width: 768px) {
+  html, body {
+    width: 100%;
+    min-height: 100%;
+    overflow-x: hidden;
+  }
+  body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-y: auto;
+  }
+  .page-frame {
+    width: calc(870px * var(--fit-scale, 0.4));
+    height: calc(1160px * var(--fit-scale, 0.4));
+    flex: 0 0 auto;
+    margin: 8px auto 0;
+  }
+  .paper {
+    width: 870px !important;
+    max-width: none !important;
+    min-height: 1160px !important;
+    height: 1160px !important;
+    margin: 0 !important;
+    padding: 40px 30px !important;
+    border: 1px solid #bbb !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,.08) !important;
+    overflow: hidden !important;
+    transform: scale(var(--fit-scale, 0.4));
+    transform-origin: top left;
+  }
+  /* A4 문서 내부는 데스크톱용 고정 레이아웃으로 유지 */
+  .header {
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 0 !important;
+    margin: 0 30px 10px !important;
+  }
+  .header h1 { font-size: 30px !important; }
+  .contact {
+    width: auto !important;
+    font-size: 16px !important;
+    text-align: right !important;
+  }
+  .section-title { font-size: 18px !important; margin: 20px 15px 12px !important; }
+  .main-table { border-width: 5px !important; font-size: 16px !important; }
+  .main-table td { height: 24px !important; padding: 2px !important; font-size: 16px !important; }
+  .field, .dot-input, .applicant, .date-row input {
+    min-height: 0 !important;
+    height: 32px !important;
+    font-size: inherit !important;
+    padding: 0 !important;
+  }
+  .dot-field { gap: 12px !important; padding: 0 8px !important; }
+  .dot { flex-basis: 19px !important; width: 19px !important; height: 19px !important; }
+  .notice { border-width: 5px !important; padding: 8px 10px !important; font-size: 16px !important; line-height: 1.5 !important; }
+  .notice-line { flex-wrap: nowrap !important; gap: 12px !important; }
+  .description { font-size: 15px !important; line-height: 1.6 !important; padding: 0 14px !important; }
+  .agree-top { margin: 5px 10px 30px !important; font-size: 16px !important; }
+  .agree-box { border-width: 5px !important; padding: 5px 18px !important; }
+  .privacy { padding: 5px 13px 10px !important; }
+  .privacy-title { font-size: 14px !important; margin: 5px 15px 10px !important; }
+  .privacy-table { font-size: 14px !important; }
+  .privacy-table th, .privacy-table td { padding: 5px 3px !important; font-size: 14px !important; }
+  .privacy-table input[type=checkbox] { width: 20px !important; height: 20px !important; }
+  .recipient { font-size: 20px !important; margin: 10px 15px !important; }
+  .signature-area { width: 50% !important; border-width: 4px !important; padding: 7px 9px 4px !important; }
+  .date-row { gap: 8px !important; font-size: 14px !important; }
+  .date-row input { width: 50px !important; }
+  .sign-row { flex-wrap: nowrap !important; font-size: 14px !important; }
+  .applicant { width: 100px !important; }
+  .signature-canvas { height: 65px !important; }
+  .signature-tools { margin-top: 5px !important; }
+  .action-buttons {
+    width: calc(100vw - 20px);
+    margin: 8px auto 14px !important;
+    flex-direction: row !important;
+  }
+  .action-buttons button {
+    flex: 1;
+    min-height: 42px !important;
+    padding: 8px 6px !important;
+    font-size: 13px !important;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="page-frame"><div class="paper">
+
+  <div class="header">
+    <h1>광안대교 운행사실 확인서</h1>
+    <div class="contact">
+      팩스 : 051-782-3313<br>
+      문자 : 1688-8830<br>
+      E-mail : 16888830@bisco.or.kr
+    </div>
+  </div>
+
+  <div class="section-title">1. 광안대교 운행사실 확인</div>
+
+  <table class="main-table">
+    <colgroup>
+      <col style="width:18%">
+      <col style="width:18%">
+      <col style="width:21%">
+      <col style="width:18%">
+      <col style="width:25%">
+    </colgroup>
+
+    <tr>
+      <td class="gray">차량번호</td>
+      <td colspan="4">
+        <div class="dot-field">
+          <span class="dot"></span>
+          <input class="dot-input" placeholder="" aria-label="차량번호">
+        </div>
+      </td>
+    </tr>
+
+    <tr>
+      <td rowspan="2" class="gray">통행료<br>발생내용</td>
+      <td class="gray">부과기간</td>
+      <td><input class="field"></td>
+      <td class="gray">사 유</td>
+      <td><input class="field"></td>
+    </tr>
+
+    <tr>
+      <td class="gray">건 수</td>
+      <td><input class="field"></td>
+      <td class="gray">금 액</td>
+      <td><input class="field"></td>
+    </tr>
+
+    <tr>
+      <td class="gray">신청자</td>
+      <td class="gray">성 명</td>
+      <td>
+        <div class="dot-field">
+          <span class="dot"></span>
+          <input class="dot-input" aria-label="성명">
+        </div>
+      </td>
+      <td class="gray">휴대폰 번호</td>
+      <td>
+        <div class="dot-field">
+          <span class="dot"></span>
+          <input class="dot-input" type="tel" aria-label="휴대폰 번호">
+        </div>
+      </td>
+    </tr>
+  </table>
+
+<div class="description">
+    상기 차량 운행자는 「유료도로법」상 광안대교 통행료 면제 대상자로서위 기간동안 광안대교 홈페이지 등록을 통한 위치정보 서비스 또는 한국도로공사 감면단말기, 통합 복지카드 서비스를 통한 본인 탑승 여부 입증 방법 없이 운행하였습니다.
+향후 1년 이내 위와 같은 사실이 중복 발생할 경우 
+    <strong>
+        <u style="font-size: calc(1em + 2pt);">
+            본인 탑승 여부 확인 불가로 통행료가 부과된다는 것을
+        </u>
+    </strong>
+이해하였으며, 이에 동의합니다.
+</div>
+
+  <div class="agree-top">
+    <div class="agree-box">
+      <input type="checkbox"> 동의 (필수)
+    </div>
+    <span class="dot"></span>
+  </div>
+
+  <div class="section-title">2. 개인정보 수집·이용 동의</div>
+
+  <div class="privacy">
+
+    <div class="description">
+ <span style="font-size: calc(1em - 2pt);">
+      「개인정보 보호법」 제15조에 따라 개인정보를 수집·이용하고자 하는 경우에는 본인의 동의를 얻어야 합니다. 이와 관련하여 본인은 아래 동의서 내용을 이해하였으며, 부가통행료 안내 확인서와 관련하여 본인의 개인정보를 수집·이용하는 것에 동의합니다.
+</span>
+    </div>
+
+    <div class="privacy-title">
+ <span style="font-size: calc(1em - 2pt);">    
+ 개인정보 수집·이용에 대한 동의(필수)
+</span>
+    </div>
+
+    <table class="privacy-table">
+      <colgroup>
+        <col style="width:13%">
+        <col style="width:18%">
+        <col style="width:14%">
+        <col style="width:14%">
+        <col style="width:24%">
+        <col style="width:17%">
+      </colgroup>
+
+      <tr>
+        <th>항 목</th>
+        <th>수집 · 이용<br>목적</th>
+        <th>수집이용하는<br>개인정보 항목</th>
+        <th>개인정보 보유 및 이용 기간</th>
+        <th> <span style="font-size: calc(1em - 2pt);">동의를 거부할 권리 및 미동의에 따른 불이익 사항</span></th>
+        <th>동의 여부</th>
+      </tr>
+
+      <tr>
+        <td>광안대교<br>운행사실확인서<br>정보</td>
+        <td> <span style="font-size: calc(1em - 2pt);">
+          통행료 정산, 운행 특이사항 등록, 고객응대 및 서비스 제공</span>
+        </td>
+        <td>
+          차량번호,<br>
+          휴대폰번호,<br>
+          성명,<br>
+          운행사실
+        </td>
+        <td>
+          작성일로부터 1년
+        </td>
+        <td> <span style="font-size: calc(1em - 2pt);">
+          개인정보 수집·이용에 관한 동의는 거부할 수 있으며, 거부 시 광안대교 운행사실 확인서 등록 및 이용 불가능</span>
+
+        </td>
+        <td>
+          <span class="dot"></span>
+          <div>
+            <label><input type="checkbox" name="privacy" value="동의"> 동 의</label>
+          </div>
+          <div>
+            <label><input type="checkbox" name="privacy" value="미동의"> 미동의</label>
+          </div>
+        </td>
+      </tr>
+    </table>
+
+    <div class="recipient">
+      부산시설공단 이사장 귀하<br>
+      (취급자) 부산시설공단 교량처
+    </div>
+
+    <div class="signature-area">
+
+      <div class="date-row">
+        <input type="number" placeholder="" aria-label="년"> 년
+        <input type="number" placeholder="" aria-label="월"> 월
+        <input type="number" placeholder="" aria-label="일"> 일
+      </div>
+
+      <div class="sign-row">
+        <span>위 신청인</span>
+        <input class="applicant" type="text" placeholder="성명">
+        <span>서명 또는 (인)</span>
+      </div>
+
+      <canvas id="signature" class="signature-canvas"></canvas>
+
+      <div class="signature-tools">
+        <button type="button" onclick="clearSignature()">서명 지우기</button>
+      </div>
+
+      <div style="text-align:right">
+
+      </div>
+
+    </div>
+
+  </div>
+</div></div>
+
+<div class="action-buttons">
+  <button class="print-button" onclick="window.print()">
+    인쇄 / PDF 저장
+  </button>
+  <button type="button" id="saveJpgButton" onclick="saveAsJpg()">
+    JPG 이미지 저장
+  </button>
+</div>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+async function saveAsJpg() {
+  const button = document.getElementById("saveJpgButton");
+  const paper = document.querySelector(".paper");
+  if (typeof html2canvas === "undefined") {
+    alert("JPG 저장 기능을 불러오지 못했습니다. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.");
+    return;
+  }
+
+  button.disabled = true;
+  const originalText = button.textContent;
+  button.textContent = "이미지 생성 중...";
+  try {
+    // 입력 내용과 서명 캔버스를 포함해 문서 본문만 JPG로 저장합니다.
+    const canvasImage = await html2canvas(paper, {
+      scale: Math.max(2, window.devicePixelRatio || 1),
+      backgroundColor: "#ffffff",
+      useCORS: true,
+      logging: false,
+      scrollX: 0,
+      scrollY: -window.scrollY
+    });
+
+    const link = document.createElement("a");
+    link.download = "운행사실_확인서.jpg";
+    link.href = canvasImage.toDataURL("image/jpeg", 0.95);
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+  } catch (error) {
+    console.error("JPG 저장 오류:", error);
+    alert("JPG 저장 중 오류가 발생했습니다. 다시 시도해 주세요.");
+  } finally {
+    button.disabled = false;
+    button.textContent = originalText;
+  }
+}
+</script>
+
+<script>
+const canvas = document.getElementById("signature");
+const ctx = canvas.getContext("2d");
+
+let drawing = false;
+let signed = false;
+
+function resizeCanvas() {
+  const rect = canvas.getBoundingClientRect();
+  const ratio = window.devicePixelRatio || 1;
+
+  const old = document.createElement("canvas");
+  old.width = canvas.width;
+  old.height = canvas.height;
+  old.getContext("2d").drawImage(canvas, 0, 0);
+
+  canvas.width = rect.width * ratio;
+  canvas.height = rect.height * ratio;
+
+  ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+  ctx.lineWidth = 2.5;
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  ctx.strokeStyle = "#000";
+
+  if (old.width && old.height && signed) {
+    ctx.drawImage(old, 0, 0, rect.width, rect.height);
+  }
+}
+
+function getPosition(e) {
+  const rect = canvas.getBoundingClientRect();
+  return {
+    x: e.clientX - rect.left,
+    y: e.clientY - rect.top
+  };
+}
+
+canvas.addEventListener("pointerdown", e => {
+  e.preventDefault();
+  drawing = true;
+  signed = true;
+  canvas.setPointerCapture(e.pointerId);
+  const p = getPosition(e);
+  ctx.beginPath();
+  ctx.moveTo(p.x, p.y);
+});
+
+canvas.addEventListener("pointermove", e => {
+  if (!drawing) return;
+  e.preventDefault();
+  const p = getPosition(e);
+  ctx.lineTo(p.x, p.y);
+  ctx.stroke();
+});
+
+function stopDrawing() {
+  drawing = false;
+}
+
+canvas.addEventListener("pointerup", stopDrawing);
+canvas.addEventListener("pointercancel", stopDrawing);
+
+function clearSignature() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  signed = false;
+}
+
+window.addEventListener("load", resizeCanvas);
+window.addEventListener("resize", resizeCanvas);
+
+// 동의와 미동의는 동시에 선택하지 않도록 설정
+document.querySelectorAll('input[name="privacy"]').forEach(el => {
+  el.addEventListener("change", () => {
+    if (el.checked) {
+      document.querySelectorAll('input[name="privacy"]').forEach(other => {
+        if (other !== el) other.checked = false;
+      });
+    }
+  });
+});
+</script>
+
+
+<script>
+(function fitA4ToMobile() {
+  const frame = document.querySelector(".page-frame");
+  if (!frame) return;
+
+  function updateA4Scale() {
+    if (window.matchMedia("(max-width: 768px)").matches) {
+      const availableWidth = document.documentElement.clientWidth - 12;
+      const availableHeight = window.innerHeight - 105;
+      const scale = Math.max(0.2, Math.min(availableWidth / 870, availableHeight / 1160));
+      document.documentElement.style.setProperty("--fit-scale", String(scale));
+    } else {
+      document.documentElement.style.removeProperty("--fit-scale");
+    }
+  }
+
+  updateA4Scale();
+  window.addEventListener("resize", updateA4Scale);
+  window.addEventListener("orientationchange", updateA4Scale);
+})();
+</script>
+
+</body>
+</html>
